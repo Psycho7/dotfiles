@@ -21,6 +21,7 @@ Documents/PowerShell
 .config/ccstatusline
 .config/fish/functions/glm.fish
 install_claude_plugins.sh
+report_retired_claude_files.fish
 {{- end }}
 
 # Vendored humanizer skill — exclude its inner git repo

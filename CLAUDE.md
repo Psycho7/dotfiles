@@ -56,7 +56,7 @@ The Claude `modify_private_settings.json` uses `jq` to additively merge baseline
 ### Platform Handling
 
 - `home/.chezmoiignore` excludes platform-specific files (PowerShell on non-Windows; fish/git-ignore/Claude on Windows; Tailscale fish functions on non-macOS; fish `conf.d` everywhere)
-- The `useClaude` prompt (always false on Windows) gates every Claude asset. `.claude/` is excluded as a whole; any Claude-adjacent file outside it (`glm.fish`, ccstatusline config, the plugin bootstrap script) must be listed by hand under the `not .useClaude` block
+- The `useClaude` prompt (always false on Windows) gates every Claude asset. `.claude/` is excluded as a whole; any Claude-adjacent file outside it (`glm.fish`, ccstatusline config, the plugin bootstrap script, the retired-file report script) must be listed by hand under the `not .useClaude` block
 - Templates use `{{ if eq .chezmoi.os "darwin" }}` guards
 - `run_once_00_install_packages.sh.tmpl` handles macOS (Homebrew) and Linux (apt + manual installers); `.ps1.tmpl` handles Windows (winget)
 - The Linux branch intentionally installs no fonts or GUI packages — the Linux target is headless (WSL/VM), so there is no `desktop-vs-headless` split to maintain
