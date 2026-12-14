@@ -46,7 +46,7 @@ Before writing or editing code in any language, invoke and follow the `coding-pr
 - Commit message style: imperative mood. Subject line capitalized, no trailing period, 50 characters target and 72 hard limit. Single line for small changes (e.g., `Fix null check in parser`). For large commits, a brief summary line followed by bullet details that explain what and why, not how; wrap at 72.
 
 ## Subagents
-- Mechanical, token-heavy work with no design judgment (renames, reference sweeps, bulk fixture edits) goes to a subagent with exact instructions and a verification command, not inline.
+- Mechanical, token-heavy work with no design judgment (renames, reference sweeps, bulk fixture edits) goes to a subagent with exact instructions and a verification command when it is big enough to repay the subagent's start-up reading; a job you can finish in a handful of tool calls stays inline.
 - Split complex exploration into one subagent per independent area, with no overlap; scale the count to the work, and keep each brief tight so every agent's context stays small.
 - Trust subagent exploration summaries; re-read only files you will edit or where the summary is ambiguous.
 - Ad-hoc subagents run Opus; review and audit subagents run at high effort.

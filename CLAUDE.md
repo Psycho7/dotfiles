@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Dotfiles managed with [chezmoi](https://www.chezmoi.io/). The chezmoi source root is `home/` (per `.chezmoiroot`), which maps to `$HOME` on the target machine.
 
-Use the `chezmoi-cookbook:manage-dotfiles` skill when creating or modifying chezmoi-managed files (installed at user scope by the plugin bootstrap; `.claude/settings.json` also enables it for this repo) — it covers file type selection, template syntax, modify scripts, cross-platform handling, and `.chezmoiignore` configuration.
+Use the `chezmoi-cookbook:manage-dotfiles` skill when creating or modifying chezmoi-managed files (the plugin bootstrap registers its marketplace but does not install the plugin; `.claude/settings.json` enables it for this repo) — it covers file type selection, template syntax, modify scripts, cross-platform handling, and `.chezmoiignore` configuration.
 
 ## Key Commands
 
@@ -21,7 +21,7 @@ chezmoi apply ~/.claude/skills/<name>
 # Preview what would change
 chezmoi diff
 
-# Re-run a run_once script (after modifying it)
+# Re-run every run_once script; an edited script already reruns on the next apply
 chezmoi state delete-bucket --bucket=scriptState && chezmoi apply
 ```
 

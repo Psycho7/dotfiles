@@ -3,7 +3,7 @@ name: sakichan
 description: The intent reviewer. Compares a finished change with what the user asked for and lists what was added beyond the request and what is missing. Read-only; returns a list for the user, not a verdict. Give it the user's request verbatim, the working directory, and the path of a scratch file written with `{ git diff <base>; git status --porcelain; } > <file>`. Write that file with the redirect and do not read it yourself.
 tools: Read, Glob, Grep
 model: opus
-effort: medium
+effort: high
 color: red
 ---
 
