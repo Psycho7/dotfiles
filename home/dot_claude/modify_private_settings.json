@@ -5,10 +5,9 @@
 #     showClearContextOnPlanAccept, skillListingBudgetFraction, askUserQuestionTimeout,
 #     worktree.baseRef, syncClaudeAiSkills, syncClaudeAiPlugins,
 #     skillOverrides["claude-api"], skillOverrides["claude-in-chrome"] (replace)
-#   - permissions.allow/deny (additive, after retired allow rules are removed)
-# This script owns no hooks. A handler whose command basename is on the retired
-# list is dropped, along with any entry or event left empty; every other hook
-# is kept.
+#   - permissions.allow/deny (additive)
+# This script only sets and adds. A setting the repo stops managing is removed
+# once per machine by a run_once_before_retire_claude_settings_* script.
 #
 # Marketplaces and plugins are bootstrapped by run_once_after_install_claude_plugins.sh.tmpl
 # via the `claude plugin` CLI; the CLI itself owns enabledPlugins and extraKnownMarketplaces
@@ -65,45 +64,9 @@ baseline_permissions='[
   "Bash(dotnet new:*)"
 ]'
 
-# Allow rules removed from the existing list before the baseline is added.
-# Deleting a rule from the baseline does not remove it from a machine that
-# already has it; listing it here does.
-retired_permissions='[
-  "Bash(git checkout:*)",
-  "Bash(dotnet add:*)",
-  "Bash(dotnet tool:*)"
-]'
-
-# Basenames of hooks this script no longer manages.
-retired_hooks='[
-  "dispatch-guard.fish",
-  "subagent-context.fish",
-  "subagent-done.fish",
-  "subagent-resumed.fish",
-  "verification-gate.fish",
-  "mygo-dispatch-guard.fish",
-  "mygo-subagent-context.fish",
-  "mygo-subagent-done.fish",
-  "mygo-subagent-resumed.fish",
-  "mygo-verification-gate.fish"
-]'
-
 echo "$existing" | jq \
     --argjson baseline "$baseline_permissions" \
-    --argjson deny "$deny_permissions" \
-    --argjson retired_allow "$retired_permissions" \
-    --argjson retired "$retired_hooks" '
-  def hook_basename: split("/") | last | sub("\"$"; "");
-
-  def is_retired: (.command? | strings | hook_basename) as $name | $retired | index($name) != null;
-
-  def drop_retired:
-    .hooks |= ((. // {}) | with_entries(.value |= map(
-      if .hooks == null then .
-      else (.hooks |= map(select(is_retired | not))) | select(.hooks | length > 0)
-      end)) | with_entries(select(.value | length > 0)));
-
-  del(.env.DISABLE_AUTOUPDATER) |
+    --argjson deny "$deny_permissions" '
   .autoUpdatesChannel = "latest" |
   .env.CLAUDE_CODE_THRIFTY_SONIC = "0" |
   .attribution = false |
@@ -116,7 +79,6 @@ echo "$existing" | jq \
   .syncClaudeAiPlugins = false |
   .skillOverrides["claude-api"] = "name-only" |
   .skillOverrides["claude-in-chrome"] = "name-only" |
-  .permissions.allow = (((.permissions.allow // []) - $retired_allow) + $baseline | unique) |
-  .permissions.deny = ((.permissions.deny // []) + $deny | unique) |
-  drop_retired
+  .permissions.allow = ((.permissions.allow // []) + $baseline | unique) |
+  .permissions.deny = ((.permissions.deny // []) + $deny | unique)
 '
