@@ -23,7 +23,6 @@ claude:
     - {name: openai-codex,            repo: openai/codex-plugin-cc}
   plugins:
     enabled:
-      - claude-md-management@claude-plugins-official
       - code-simplifier@claude-plugins-official
       - obsidian@obsidian-skills
       - claude-code-setup@claude-plugins-official
@@ -35,4 +34,6 @@ claude:
       - clangd-lsp@claude-plugins-official
       - skill-creator@claude-plugins-official
       - feature-dev@claude-plugins-official
+      - claude-md-management@claude-plugins-official
+      - frontend-design@claude-plugins-official
       - codex@openai-codex

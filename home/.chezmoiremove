@@ -5,7 +5,19 @@
 .claude/hooks/subagent-done.fish
 .claude/hooks/subagent-resumed.fish
 .claude/hooks/verification-gate.fish
-.claude/hooks/lib/gate-state.fish
+.claude/hooks/lib
+.claude/hooks/mygo-dispatch-guard.fish
+.claude/hooks/mygo-subagent-context.fish
+.claude/hooks/mygo-subagent-done.fish
+.claude/hooks/mygo-subagent-resumed.fish
+.claude/hooks/mygo-verification-gate.fish
+.claude/hooks/git-guard.fish
+.claude/hooks/agent-type-guard.fish
+.claude/hooks/coding-skill-guard.fish
+.claude/agents/rikki.md
+.claude/agents/anon.md
+.claude/rules/coding-skill-marker.md
+.claude/skills/mygo
 .claude/rules/coding-guidelines.md
 .claude/skills/coding-guidelines
 {{- end }}

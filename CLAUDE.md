@@ -51,7 +51,7 @@ When in doubt, ask before expanding a platform's surface beyond what is listed a
 
 Files prefixed `modify_` implement a "managed block" merge: they preserve user customizations outside a `# BEGIN chezmoi managed` / `# END chezmoi managed` block while injecting chezmoi-owned content. This is the preferred pattern for config files users also edit manually (fish config, git ignore, PowerShell profile, Claude settings).
 
-The Claude `modify_private_settings.json` uses `jq` to additively merge baseline permissions — it never removes permissions the user has added locally.
+The Claude `modify_private_settings.json` uses `jq` to additively merge baseline permissions. The only allow rules it removes are those on its `retired_permissions` list, so dropping a baseline rule also means retiring it there; every other permission the user has added locally is kept.
 
 ### Platform Handling
 
@@ -71,7 +71,7 @@ The Claude `modify_private_settings.json` uses `jq` to additively merge baseline
 - **Fish shell**: `dot_config/fish/modify_config.fish.tmpl` + functions in `dot_config/fish/functions/`
 - **PowerShell**: `Documents/PowerShell/modify_Microsoft.PowerShell_profile.ps1.ps1`
 - **Starship prompt**: `dot_config/starship.toml`
-- **Claude Code**: `dot_claude/CLAUDE.md`, `dot_claude/modify_private_settings.json`, `dot_claude/skills/`, `dot_claude/rules/`, `dot_claude/agents/`, `dot_claude/hooks/`
+- **Claude Code**: `dot_claude/CLAUDE.md`, `dot_claude/modify_private_settings.json`, `dot_claude/skills/`, `dot_claude/rules/`, `dot_claude/agents/`
 
 ### Claude Code Asset Gotchas
 
