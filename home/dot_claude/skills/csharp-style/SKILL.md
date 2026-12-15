@@ -1,8 +1,6 @@
 ---
 name: csharp-style
 description: C# code style preferences for writing and refactoring code. Use this skill whenever writing, refactoring, or reviewing C# code — especially when composing behaviors, designing APIs, or structuring logic. Also applies when the user asks you to clean up, simplify, or restructure C# code.
-metadata:
-  coding-skill: "true"
 ---
 
 # C# Code Style Preferences
@@ -96,8 +94,12 @@ var updated = original with { Timeout = TimeSpan.FromSeconds(30) };
 IEnumerable<T> Where<T>(this IEnumerable<T> source, Func<T, bool> predicate)
 {
     foreach (var item in source)
+    {
         if (predicate(item))
+        {
             yield return item;
+        }
+    }
 }
 ```
 
@@ -126,7 +128,7 @@ Prefer static methods when the logic doesn't depend on instance state.
 - **Expression-bodied members** for simple one-liners
 
 ```csharp
-string label = severity switch
+var label = severity switch
 {
     Severity.Error => "Error",
     Severity.Warning => "Warning",
@@ -144,7 +146,7 @@ decimal discount =
     :                     0m;
 
 // Good — switch expression reads as a clear decision table
-decimal discount = customer switch
+var discount = customer switch
 {
     { IsPremium: true } => subtotal * 0.1m,
     _ when subtotal > 100 => subtotal * 0.05m,

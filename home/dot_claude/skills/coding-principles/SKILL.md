@@ -1,8 +1,6 @@
 ---
 name: coding-principles
 description: Use when writing, editing, refactoring, or reviewing code in any language, before the first line is written, and whenever deciding how much to change or how to structure, name, comment, or expose it.
-metadata:
-  coding-skill: "true"
 ---
 
 # Coding Principles
@@ -16,6 +14,9 @@ skills build on these and win on conflict.
 - No features, flexibility, or configurability beyond what was requested.
 - No abstractions for single-use code.
 - No error handling for impossible scenarios.
+- Make the requested behaviour work on every valid input, not just the
+  ones mentioned. That is not speculative; unrequested options, features,
+  and abstractions are.
 
 ## Surgical changes
 
