@@ -20,7 +20,6 @@ claude:
     - {name: claude-plugins-official, repo: anthropics/claude-plugins-official}
     - {name: obsidian-skills,         repo: kepano/obsidian-skills}
     - {name: chezmoi-cookbook,        repo: Psycho7/chezmoi-cookbook}
-    - {name: openai-codex,            repo: openai/codex-plugin-cc}
   plugins:
     enabled:
       - code-simplifier@claude-plugins-official
@@ -36,4 +35,3 @@ claude:
       - feature-dev@claude-plugins-official
       - claude-md-management@claude-plugins-official
       - frontend-design@claude-plugins-official
-      - codex@openai-codex
