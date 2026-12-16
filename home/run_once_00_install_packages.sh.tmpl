@@ -15,7 +15,7 @@ echo "Packages installed successfully!"
 echo "Installing packages on Linux (Debian/Ubuntu)..."
 if command -v apt-get &> /dev/null; then
     sudo apt update
-    sudo apt install -y fish ripgrep fd-find jq bat btop fzf wget unzip git-delta gnupg
+    sudo apt install -y fish ripgrep fd-find jq bat btop fzf wget unzip git-delta gnupg bubblewrap socat
     [ ! -f /usr/bin/fd ] && sudo ln -s /usr/bin/fdfind /usr/bin/fd
     [ ! -f /usr/bin/bat ] && sudo ln -s /usr/bin/batcat /usr/bin/bat
 

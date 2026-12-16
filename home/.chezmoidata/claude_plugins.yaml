@@ -22,7 +22,6 @@ claude:
     - {name: chezmoi-cookbook,        repo: Psycho7/chezmoi-cookbook}
   plugins:
     enabled:
-      - code-simplifier@claude-plugins-official
       - obsidian@obsidian-skills
       - claude-code-setup@claude-plugins-official
     disabled:
@@ -35,3 +34,4 @@ claude:
       - feature-dev@claude-plugins-official
       - claude-md-management@claude-plugins-official
       - frontend-design@claude-plugins-official
+      - code-simplifier@claude-plugins-official

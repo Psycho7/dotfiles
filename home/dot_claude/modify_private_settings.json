@@ -4,7 +4,9 @@
 #   - autoUpdatesChannel, env.CLAUDE_CODE_THRIFTY_SONIC, attribution, statusLine,
 #     showClearContextOnPlanAccept, skillListingBudgetFraction, askUserQuestionTimeout,
 #     worktree.baseRef, syncClaudeAiSkills, syncClaudeAiPlugins,
-#     skillOverrides["claude-api"], skillOverrides["claude-in-chrome"] (replace)
+#     skillOverrides["claude-api"], skillOverrides["claude-in-chrome"],
+#     autoMode.classifyAllShell, sandbox.enabled, sandbox.failIfUnavailable,
+#     inputNeededNotifEnabled (replace)
 #   - permissions.allow/deny (additive)
 # This script only sets and adds. A setting the repo stops managing is removed
 # once per machine by a run_once_before_retire_claude_settings_* script.
@@ -79,6 +81,10 @@ echo "$existing" | jq \
   .syncClaudeAiPlugins = false |
   .skillOverrides["claude-api"] = "name-only" |
   .skillOverrides["claude-in-chrome"] = "name-only" |
+  .autoMode.classifyAllShell = true |
+  .sandbox.enabled = true |
+  .sandbox.failIfUnavailable = true |
+  .inputNeededNotifEnabled = true |
   .permissions.allow = ((.permissions.allow // []) + $baseline | unique) |
   .permissions.deny = ((.permissions.deny // []) + $deny | unique)
 '

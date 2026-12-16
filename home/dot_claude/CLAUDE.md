@@ -6,6 +6,7 @@ User-wide guideline for all repositories. Project-level CLAUDE.md and user promp
 - Skip non-essential context; keep disclaimers and caveats brief.
 - When asked to explain something, give a high-level summary unless requested otherwise.
 - The user is an experienced developer; skip obvious basics in explanations and docs.
+- Walk through multi-item decisions one per message, verdict first.
 
 ## Humanize Before Delivering
 Before delivering human-facing prose (docs, writeups, PR bodies, commit messages, comments), humanize it with the `humanizer` skill or `tomorin`.
@@ -24,9 +25,6 @@ Before delivering human-facing prose (docs, writeups, PR bodies, commit messages
 - After asking, stop and wait; never pre-commit to a guessed option. If the question times out, take the most conservative reading, carry it as a stated assumption, and lead the final report with it.
 - Verify paths, files, and scope with a real read/grep before launching a workflow or fan-out. Never size work off unverified bash output, invented filenames, or stale summaries.
 - Do not run commands that change the machine or profile (`chezmoi apply`, installs, service restarts, config applies) unless explicitly asked. Editing source is not a request to apply it.
-
-## Coding Principles
-Before writing or editing code in any language, invoke and follow the `coding-principles` skill. Language-specific skills (e.g. `csharp-style`) build on it.
 
 ## Documentation
 - Keep generated docs (CLAUDE.md, handoffs, etc.) concise and proportional to the request; reference existing content instead of duplicating it, and do not inline large structured content into prose.
